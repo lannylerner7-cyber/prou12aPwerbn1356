@@ -45,6 +45,8 @@ if (fs.existsSync(CONFIG_FILE)) {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.set('trust proxy', 1);
+
 app.use(session({
     // FIX: always require SESSION_SECRET from .env in production;
     // the fallback 'secret_123' is only acceptable for local development.
